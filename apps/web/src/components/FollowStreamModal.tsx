@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { CopyButton } from '@/components/ui/copy-button'
 import { Segmented } from '@/components/ui/segmented'
 import { Spinner } from '@/components/ui/spinner'
+import { useToolState } from '@/hooks/useToolState'
 import {
   chunksInDirection,
   concatChunks,
@@ -52,7 +53,7 @@ function FollowStreamModal({
   onSelectFrame,
 }: FollowStreamModalProps) {
   const [direction, setDirection] = useState<FollowDirection>('both')
-  const [format, setFormat] = useState<FollowFormat>('ascii')
+  const [format, setFormat] = useToolState<FollowFormat>('pd:followFormat', 'ascii')
 
   const chunks = useMemo(() => (result ? streamChunks(result) : []), [result])
   const selected = useMemo(() => chunksInDirection(chunks, direction), [chunks, direction])
