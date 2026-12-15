@@ -62,6 +62,8 @@ const methods = {
   reload: () => (wg.session ? plain(wg.session.load()) : null),
   frames: (filter: string, skip: number, limit: number) => plain(wg.frames(filter, skip, limit)),
   frame: (number: number) => plain(wg.frame(number)),
+  /** Follow Stream: `follow` and `filter` come from a frame's `follow` candidates (src/lib/follow-stream.ts) */
+  follow: (follow: string, filter: string) => plain(wg.follow(follow, filter)),
   listModules: () => plain(wg.listModules()),
   listPrefs: (module: string) => plain(wg.listPrefs(module)),
   setPref: (module: string, key: string, value: string) => wg.setPref(module, key, value),
