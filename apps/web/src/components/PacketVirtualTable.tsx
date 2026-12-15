@@ -23,6 +23,8 @@ interface PacketVirtualTableProps {
   selectedFrame: number
   setSelectedFrame: (frame: number) => void
   dissectionNonce: number
+  /** Scroll to this row of the filtered list (loading pages up to it); a new nonce scrolls again */
+  scrollTarget?: { index: number; nonce: number } | null
 }
 
 function PacketVirtualTable({
@@ -34,6 +36,7 @@ function PacketVirtualTable({
   selectedFrame,
   setSelectedFrame,
   dissectionNonce,
+  scrollTarget,
 }: PacketVirtualTableProps) {
   const isDark = useIsDark()
   const tableContainerRef = useRef<HTMLDivElement>(null)
@@ -96,6 +99,18 @@ function PacketVirtualTable({
     estimateSize: () => 24,
     overscan: 10,
   })
+
+  // Go to packet: fetch pages until the row is loaded, then scroll it into the middle
+  const scrolledFor = useRef<number | null>(null)
+  useEffect(() => {
+    if (!scrollTarget || scrolledFor.current === scrollTarget.nonce) return
+    if (scrollTarget.index < flatData.length) {
+      scrolledFor.current = scrollTarget.nonce
+      rowVirtualizer.scrollToIndex(scrollTarget.index, { align: 'center' })
+    } else if (!isFetching && totalFetched < totalDBRowCount) {
+      void fetchNextPage()
+    }
+  }, [scrollTarget, flatData.length, isFetching, totalFetched, totalDBRowCount, fetchNextPage, rowVirtualizer])
 
   const virtualRows = rowVirtualizer.getVirtualItems()
   const totalSize = rowVirtualizer.getTotalSize()

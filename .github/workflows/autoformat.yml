@@ -1,0 +1,28 @@
+name: Autoformat (work branches)
+
+# Temporary helper: formats work branches with Biome and commits the result.
+on:
+  push:
+    branches: ['wip/**']
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx biome check --write . || true
+      - name: Commit formatting
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -am 'style: biome format'
+          git push
+      - name: Remaining Biome problems
+        run: bunx biome ci .

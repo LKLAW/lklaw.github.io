@@ -28,6 +28,12 @@
   /* Follow Stream: the two sides of a conversation (red client, blue server, as in Wireshark) */
   --client: oklch(0.5 0.19 25);
   --server: oklch(0.48 0.17 260);
+  /* Chart series, in fixed order (validated categorical palette, light steps) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
   --warning: oklch(0.65 0.15 65);
   --border: oklch(0.92 0 0);
   --input: oklch(0.88 0 0);
@@ -55,6 +61,11 @@
   --success: oklch(0.72 0.14 150);
   --client: oklch(0.74 0.14 25);
   --server: oklch(0.74 0.12 255);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
   --warning: oklch(0.78 0.13 75);
   --border: oklch(0.26 0 0);
   --input: oklch(0.3 0 0);

@@ -1,4 +1,4 @@
-import { ChevronRight, Dot } from 'lucide-react'
+import { ChevronRight, CornerDownRight, Dot } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -8,6 +8,19 @@ interface DissectionNode {
   length: number
   data_source_idx: number
   start: number
+  /** Display filter matching this field, e.g. `tcp.port == 80` */
+  filter?: string
+  /** "framenum" for references to another packet ([Response in: 6]) */
+  type?: string
+  fnum?: number
+}
+
+/** Actions the packet details offer on a field */
+interface DissectionActions {
+  /** Right-click on a field (with the field's node) */
+  onFieldMenu?: (node: DissectionNode, at: { x: number; y: number }) => void
+  /** Follow a reference to another packet */
+  onGoToFrame?: (frame: number) => void
 }
 
 interface DissectionSelection {
@@ -19,14 +32,15 @@ interface DissectionSelection {
 
 export const NO_SELECTION: DissectionSelection = { id: '', idx: 0, start: 0, length: 0 }
 
-interface DissectionSubTreeProps {
+interface DissectionSubTreeProps extends DissectionActions {
   id: string
   node: DissectionNode
   select: (selection: DissectionSelection) => void
   selected: string
 }
 
-function DissectionSubTree({ id, node, select, selected }: DissectionSubTreeProps) {
+function DissectionSubTree({ id, node, select, selected, onFieldMenu, onGoToFrame }: DissectionSubTreeProps) {
+  const frameRef = node.type === 'framenum' && node.fnum ? node.fnum : null
   const [open, setOpen] = useState(false)
   const hasChildren = !!node.tree?.length
   const containsSelection = selected.startsWith(`${id}-`)
@@ -73,19 +87,56 @@ function DissectionSubTree({ id, node, select, selected }: DissectionSubTreeProp
             if (node.length > 0) select({ id, idx: node.data_source_idx, start: node.start, length: node.length })
             else if (hasChildren) setExpanded(!open)
           }}
-          onDoubleClick={() => hasChildren && setExpanded(!open)}
-          onKeyDown={onKeyDown}
+          onDoubleClick={() => {
+            if (frameRef && onGoToFrame) onGoToFrame(frameRef)
+            else if (hasChildren) setExpanded(!open)
+          }}
+          onContextMenu={(e) => {
+            if (!onFieldMenu) return
+            e.preventDefault()
+            onFieldMenu(node, { x: e.clientX, y: e.clientY })
+          }}
+          onKeyDown={(e) => {
+            // Shift+F10 or the context-menu key open the field menu from the keyboard
+            if (onFieldMenu && (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey))) {
+              e.preventDefault()
+              const r = e.currentTarget.getBoundingClientRect()
+              onFieldMenu(node, { x: r.left + 24, y: r.bottom })
+              return
+            }
+            onKeyDown(e)
+          }}
           className='ml-1 w-full cursor-default py-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring'
         >
           {node.label}
         </button>
+        {frameRef && onGoToFrame && (
+          <button
+            type='button'
+            title={`Go to packet ${frameRef}`}
+            aria-label={`Go to packet ${frameRef}`}
+            onClick={() => onGoToFrame(frameRef)}
+            className='mr-1 shrink-0 rounded-sm px-1 opacity-60 hover:bg-background hover:opacity-100'
+          >
+            <CornerDownRight className='size-3.5' />
+          </button>
+        )}
       </div>
-      {hasChildren && open && <DissectionTree id={id} tree={node.tree!} select={select} selected={selected} />}
+      {hasChildren && open && (
+        <DissectionTree
+          id={id}
+          tree={node.tree!}
+          select={select}
+          selected={selected}
+          onFieldMenu={onFieldMenu}
+          onGoToFrame={onGoToFrame}
+        />
+      )}
     </>
   )
 }
 
-interface DissectionTreeProps {
+interface DissectionTreeProps extends DissectionActions {
   id: string
   tree: DissectionNode[]
   select?: (selection: DissectionSelection) => void
@@ -93,12 +144,27 @@ interface DissectionTreeProps {
   selected?: string
 }
 
-function DissectionTree({ id, tree, select = () => {}, root = false, selected = '' }: DissectionTreeProps) {
+function DissectionTree({
+  id,
+  tree,
+  select = () => {},
+  root = false,
+  selected = '',
+  onFieldMenu,
+  onGoToFrame,
+}: DissectionTreeProps) {
   return (
     <ul className={cn(!root && 'ml-2 border-l pl-2')}>
       {tree.map((n, i) => (
         <li key={`${id}-${i}`}>
-          <DissectionSubTree id={`${id}-${i}`} node={n} select={select} selected={selected} />
+          <DissectionSubTree
+            id={`${id}-${i}`}
+            node={n}
+            select={select}
+            selected={selected}
+            onFieldMenu={onFieldMenu}
+            onGoToFrame={onGoToFrame}
+          />
         </li>
       ))}
     </ul>
