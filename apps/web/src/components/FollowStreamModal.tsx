@@ -59,12 +59,12 @@ function FollowStreamModal({
 
   // Only the chunks that fit the rendering budget are formatted for display
   const rendered = useMemo(() => {
-    let bytes = 0
+    let used = 0
     const shown: StreamChunk[] = []
     for (const c of selected) {
-      if (bytes >= MAX_RENDERED_BYTES) break
+      if (used >= MAX_RENDERED_BYTES) break
       shown.push(c)
-      bytes += c.bytes.length
+      used += c.bytes.length
     }
     return { chunks: shown, text: formatChunks(shown, format), truncated: shown.length < selected.length }
   }, [selected, format])
@@ -77,7 +77,12 @@ function FollowStreamModal({
       ]
     : [['both', 'Entire conversation']]
 
-  const totalBytes = (result?.cbytes ?? 0) + (result?.sbytes ?? 0)
+  // Counted from the payloads: sharkd's cbytes/sbytes are labelled the other way round
+  const bytes = useMemo(() => {
+    const sent = { client: 0, server: 0 }
+    for (const c of chunks) sent[c.fromServer ? 'server' : 'client'] += c.bytes.length
+    return sent
+  }, [chunks])
 
   return (
     <Dialog open={candidate != null} onClose={onClose} className='relative z-50'>
@@ -100,13 +105,13 @@ function FollowStreamModal({
           {result != null && (
             <p className='text-xs text-muted-foreground'>
               {chunks.length.toLocaleString()} {chunks.length === 1 ? 'payload' : 'payloads'},{' '}
-              {totalBytes.toLocaleString()} bytes:{' '}
+              {(bytes.client + bytes.server).toLocaleString()} bytes:{' '}
               <span className='text-client'>
-                client {result.chost}:{result.cport} sent {result.cbytes.toLocaleString()}
+                client {result.chost}:{result.cport} sent {bytes.client.toLocaleString()}
               </span>
               ,{' '}
               <span className='text-server'>
-                server {result.shost}:{result.sport} sent {result.sbytes.toLocaleString()}
+                server {result.shost}:{result.sport} sent {bytes.server.toLocaleString()}
               </span>
               . Click a block to select its packet.
             </p>
