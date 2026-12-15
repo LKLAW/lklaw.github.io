@@ -30,27 +30,24 @@ function Bar({ value }: { value: number }) {
 export default function ProtocolHierarchyDialog({ ctx, open, onClose }: Props) {
   const [limit, setLimit] = useState(false)
   const useFilter = limit && !!ctx.filter
-  const { data, error, loading } = useAnalysis(
-    open,
-    async () => {
-      const [res, protocols] = await Promise.all([
-        ctx.call('protocolHierarchy', useFilter ? ctx.filter : '') as Promise<{
-          stacks: ProtocolStack[]
-          truncated: boolean
-        }>,
-        ctx.call('listProtocols') as Promise<{ name: string; long_name: string }[]>,
-      ])
-      return { ...res, names: new Map(protocols.map((p) => [p.name, p.long_name])) }
-    },
-    [useFilter, ctx.filter, ctx.nonce],
-  )
+  const { data, error, loading } = useAnalysis(open, async () => {
+    const [res, protocols] = await Promise.all([
+      ctx.call('protocolHierarchy', useFilter ? ctx.filter : '') as Promise<{
+        stacks: ProtocolStack[]
+        truncated: boolean
+      }>,
+      ctx.call('listProtocols') as Promise<{ name: string; long_name: string }[]>,
+    ])
+    return { ...res, names: new Map(protocols.map((p) => [p.name, p.long_name])) }
+  }, [useFilter, ctx.filter, ctx.nonce])
 
   const rows = useMemo(() => (data ? flattenHierarchy(buildHierarchy(data.stacks)) : []), [data])
   const total = useMemo(
-    () => (data?.stacks ?? []).reduce((t, s) => ({ packets: t.packets + s.packets, bytes: t.bytes + s.bytes }), {
-      packets: 0,
-      bytes: 0,
-    }),
+    () =>
+      (data?.stacks ?? []).reduce((t, s) => ({ packets: t.packets + s.packets, bytes: t.bytes + s.bytes }), {
+        packets: 0,
+        bytes: 0,
+      }),
     [data],
   )
 
@@ -125,8 +122,8 @@ export default function ProtocolHierarchyDialog({ ctx, open, onClose }: Props) {
         </div>
       )}
       <p className='text-xs text-muted-foreground'>
-        Bytes are the frame lengths of the packets that contain each protocol. End Packets have that protocol as
-        their last layer.
+        Bytes are the frame lengths of the packets that contain each protocol. End Packets have that protocol as their
+        last layer.
       </p>
     </AnalysisDialog>
   )

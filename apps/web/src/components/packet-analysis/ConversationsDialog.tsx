@@ -30,9 +30,13 @@ const bytes = (n: number) => <span title={`${n.toLocaleString()} bytes`}>{format
 
 const convColumns = (ports: boolean): StatColumn<Conversation>[] => [
   { key: 'a', header: 'Address A', value: (c) => c.saddr },
-  ...(ports ? [{ key: 'pa', header: 'Port A', value: (c: Conversation) => Number(c.sport) || c.sport, numeric: true }] : []),
+  ...(ports
+    ? [{ key: 'pa', header: 'Port A', value: (c: Conversation) => Number(c.sport) || c.sport, numeric: true }]
+    : []),
   { key: 'b', header: 'Address B', value: (c) => c.daddr },
-  ...(ports ? [{ key: 'pb', header: 'Port B', value: (c: Conversation) => Number(c.dport) || c.dport, numeric: true }] : []),
+  ...(ports
+    ? [{ key: 'pb', header: 'Port B', value: (c: Conversation) => Number(c.dport) || c.dport, numeric: true }]
+    : []),
   { key: 'packets', header: 'Packets', value: (c) => c.txf + c.rxf, numeric: true },
   { key: 'bytes', header: 'Bytes', value: (c) => c.txb + c.rxb, render: (c) => bytes(c.txb + c.rxb), numeric: true },
   { key: 'pab', header: 'Packets A → B', value: (c) => c.txf, numeric: true },

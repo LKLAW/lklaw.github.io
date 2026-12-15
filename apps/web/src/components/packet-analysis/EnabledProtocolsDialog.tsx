@@ -48,17 +48,13 @@ export default function EnabledProtocolsDialog({ ctx, open, onClose, onApply }: 
   const [changes, setChanges] = useState<Map<string, boolean>>(new Map())
   const [applying, setApplying] = useState(false)
   const [version, setVersion] = useState(0)
-  const { data, error, loading } = useAnalysis(
-    open,
-    async () => {
-      const [protocols, heuristics] = await Promise.all([
-        ctx.call('listProtocols') as Promise<ProtocolInfo[]>,
-        ctx.call('listHeuristics') as Promise<HeuristicInfo[]>,
-      ])
-      return { protocols, heuristics }
-    },
-    [ctx.nonce, version],
-  )
+  const { data, error, loading } = useAnalysis(open, async () => {
+    const [protocols, heuristics] = await Promise.all([
+      ctx.call('listProtocols') as Promise<ProtocolInfo[]>,
+      ctx.call('listHeuristics') as Promise<HeuristicInfo[]>,
+    ])
+    return { protocols, heuristics }
+  }, [ctx.nonce, version])
 
   const rows = useMemo((): Row[] => {
     if (!data) return []

@@ -3,9 +3,9 @@ import {
   DialogBackdrop,
   DialogPanel,
   DialogTitle,
+  MenuItem as HeadlessMenuItem,
   Menu,
   MenuButton,
-  MenuItem as HeadlessMenuItem,
   MenuItems,
 } from '@headlessui/react'
 import { ArrowDown, ArrowUp, ChevronDown } from 'lucide-react'
@@ -176,7 +176,10 @@ export function StatTable<T>({
                 key={c.key}
                 scope='col'
                 aria-sort={sort?.key === c.key ? (sort.desc ? 'descending' : 'ascending') : undefined}
-                className={cn('border-b px-2 py-1.5 font-medium whitespace-nowrap', c.numeric ? 'text-right' : 'text-left')}
+                className={cn(
+                  'border-b px-2 py-1.5 font-medium whitespace-nowrap',
+                  c.numeric ? 'text-right' : 'text-left',
+                )}
                 title={c.title}
               >
                 <button

@@ -3,14 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Segmented } from '@/components/ui/segmented'
 import { useToolState } from '@/hooks/useToolState'
-import {
-  compactNumber,
-  IO_INTERVALS,
-  IO_UNITS,
-  type IoGraphSpec,
-  ioGraphInput,
-  niceTicks,
-} from '@/lib/packet-analysis'
+import { compactNumber, IO_INTERVALS, IO_UNITS, type IoGraphSpec, ioGraphInput, niceTicks } from '@/lib/packet-analysis'
 import { cn } from '@/lib/utils'
 import { type AnalysisContext, AnalysisDialog, LimitToFilter, LoadState, useAnalysis } from './shared'
 
@@ -67,7 +60,11 @@ export default function IoGraphDialog({ ctx, open, onClose }: Props) {
     setApplied(next)
   }
 
-  const series = active.map(({ g, slot }, k) => ({ name: g.name || `Graph ${slot + 1}`, color: SERIES[slot]!, items: data?.[k] ?? [] }))
+  const series = active.map(({ g, slot }, k) => ({
+    name: g.name || `Graph ${slot + 1}`,
+    color: SERIES[slot]!,
+    items: data?.[k] ?? [],
+  }))
   const unitLabel = (() => {
     const units = new Set(active.map(({ g }) => IO_UNITS.find((u) => u.value === g.unit)?.label))
     return units.size === 1 ? [...units][0] : 'Value'
@@ -83,11 +80,7 @@ export default function IoGraphDialog({ ctx, open, onClose }: Props) {
         <>
           <label className='inline-flex items-center gap-1.5 text-xs'>
             Interval
-            <select
-              className={fieldClass}
-              value={interval}
-              onChange={(e) => setIntervalMs(Number(e.target.value))}
-            >
+            <select className={fieldClass} value={interval} onChange={(e) => setIntervalMs(Number(e.target.value))}>
               {IO_INTERVALS.map((i) => (
                 <option key={i.ms} value={i.ms}>
                   {i.label}
@@ -110,8 +103,11 @@ export default function IoGraphDialog({ ctx, open, onClose }: Props) {
     >
       <div className='min-h-0 flex-1 rounded-md border bg-card p-2'>
         <LoadState loading={loading} error={error} label='Graphing…' />
-        {!loading && !error && data && active.length > 0 && (
-          view === 'chart' ? (
+        {!loading &&
+          !error &&
+          data &&
+          active.length > 0 &&
+          (view === 'chart' ? (
             <IoChart
               series={series}
               intervalMs={interval}
@@ -123,8 +119,7 @@ export default function IoGraphDialog({ ctx, open, onClose }: Props) {
             />
           ) : (
             <IoTable series={series} intervalMs={interval} />
-          )
-        )}
+          ))}
         {active.length === 0 && <p className='text-sm text-muted-foreground'>Turn on a graph below.</p>}
       </div>
 
@@ -226,9 +221,7 @@ export default function IoGraphDialog({ ctx, open, onClose }: Props) {
           size='sm'
           variant='ghost'
           disabled={graphs.length >= MAX_GRAPHS}
-          onClick={() =>
-            replace([...graphs, { name: '', filter: '', unit: 'packets', field: '', enabled: true }])
-          }
+          onClick={() => replace([...graphs, { name: '', filter: '', unit: 'packets', field: '', enabled: true }])}
         >
           <Plus /> Add graph
         </Button>
@@ -339,7 +332,13 @@ function IoChart({
           {ticks.map((t) => (
             <g key={t}>
               <line x1={pad.left} x2={pad.left + w} y1={y(t)} y2={y(t)} className='stroke-border' strokeWidth={1} />
-              <text x={pad.left - 6} y={y(t)} dy='0.32em' textAnchor='end' className='fill-muted-foreground text-[10px]'>
+              <text
+                x={pad.left - 6}
+                y={y(t)}
+                dy='0.32em'
+                textAnchor='end'
+                className='fill-muted-foreground text-[10px]'
+              >
                 {compactNumber(t)}
               </text>
             </g>

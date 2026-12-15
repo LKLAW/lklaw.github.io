@@ -82,8 +82,8 @@ export default function ColumnsDialog({ open, onClose, config, onApply }: Props)
         <div className='text-xs font-medium'>Custom columns</div>
         <p className='text-xs text-muted-foreground'>
           Shown before Info. Use any field, e.g. <code className='font-mono'>http.host</code> or{' '}
-          <code className='font-mono'>tcp.stream</code>, or right-click a field in the packet details and choose
-          “Apply as Column”.
+          <code className='font-mono'>tcp.stream</code>, or right-click a field in the packet details and choose “Apply
+          as Column”.
         </p>
         {draft.custom.map((c, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: edited in place by position

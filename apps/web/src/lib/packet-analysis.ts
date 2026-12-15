@@ -202,7 +202,8 @@ export function groupExpert(items: ExpertItem[]): ExpertGroup[] {
     return i < 0 ? EXPERT_SEVERITIES.length : i
   }
   return [...groups.values()].sort(
-    (a, b) => rank(a.severity) - rank(b.severity) || b.frames.length - a.frames.length || a.summary.localeCompare(b.summary),
+    (a, b) =>
+      rank(a.severity) - rank(b.severity) || b.frames.length - a.frames.length || a.summary.localeCompare(b.summary),
   )
 }
 

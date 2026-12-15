@@ -21,6 +21,8 @@ import DissectionTree, {
 import { FileButton } from '@/components/ui/file-button'
 import 'allotment/dist/style.css'
 import FollowStreamModal from '@/components/FollowStreamModal'
+import PacketSummaryModal, { type PacketSummary } from '@/components/PacketSummaryModal'
+import PacketVirtualTable, { type PacketRow } from '@/components/PacketVirtualTable'
 import ColumnsDialog from '@/components/packet-analysis/ColumnsDialog'
 import ConversationsDialog from '@/components/packet-analysis/ConversationsDialog'
 import DisplayFilterInput from '@/components/packet-analysis/DisplayFilterInput'
@@ -30,8 +32,6 @@ import ExportObjectsDialog from '@/components/packet-analysis/ExportObjectsDialo
 import IoGraphDialog from '@/components/packet-analysis/IoGraphDialog'
 import ProtocolHierarchyDialog from '@/components/packet-analysis/ProtocolHierarchyDialog'
 import { type AnalysisContext, ContextMenu, type MenuItem, ToolbarMenu } from '@/components/packet-analysis/shared'
-import PacketSummaryModal, { type PacketSummary } from '@/components/PacketSummaryModal'
-import PacketVirtualTable, { type PacketRow } from '@/components/PacketVirtualTable'
 import { Alert } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -175,16 +175,19 @@ function PacketDissector() {
     [call, clear, handleLoadResult, setSummary],
   )
 
-  const loadExample = useCallback(async (example: (typeof EXAMPLE_CAPTURES)[number]) => {
-    const { name, url } = example
-    try {
-      const res = await fetch(url)
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      processData(name, await res.arrayBuffer())
-    } catch (e) {
-      setError(`Could not load example capture: ${String(e)}`)
-    }
-  }, [processData])
+  const loadExample = useCallback(
+    async (example: (typeof EXAMPLE_CAPTURES)[number]) => {
+      const { name, url } = example
+      try {
+        const res = await fetch(url)
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        processData(name, await res.arrayBuffer())
+      } catch (e) {
+        setError(`Could not load example capture: ${String(e)}`)
+      }
+    },
+    [processData],
+  )
 
   const preparePositions = useMemo(
     () =>

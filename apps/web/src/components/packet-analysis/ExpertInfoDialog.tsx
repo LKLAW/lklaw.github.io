@@ -49,9 +49,7 @@ export default function ExpertInfoDialog({ ctx, open, onClose }: Props) {
   }, [groups])
   const q = search.trim().toLowerCase()
   const shown = groups.filter(
-    (g) =>
-      !hidden.has(g.severity) &&
-      (!q || `${g.summary} ${g.group} ${g.protocol}`.toLowerCase().includes(q)),
+    (g) => !hidden.has(g.severity) && (!q || `${g.summary} ${g.group} ${g.protocol}`.toLowerCase().includes(q)),
   )
   const keyOf = (g: (typeof groups)[number]) => `${g.severity}|${g.group}|${g.protocol}|${g.summary}`
   const toggle = (set: Set<string>, v: string) => {
