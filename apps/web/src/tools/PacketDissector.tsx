@@ -1,5 +1,5 @@
 import { Allotment } from 'allotment'
-import { FileUp, FlaskConical, Info, ListTree, Settings2 } from 'lucide-react'
+import { ArrowLeftRight, FileUp, FlaskConical, Info, ListTree, Settings2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import DissectionDump from '@/components/DissectionDump'
 import DissectionTree, {
@@ -10,6 +10,7 @@ import DissectionTree, {
 import { FileButton } from '@/components/ui/file-button'
 import { Input } from '@/components/ui/input'
 import 'allotment/dist/style.css'
+import FollowStreamModal from '@/components/FollowStreamModal'
 import PacketSummaryModal, { type PacketSummary } from '@/components/PacketSummaryModal'
 import PacketVirtualTable, { type PacketRow } from '@/components/PacketVirtualTable'
 import { Alert } from '@/components/ui/alert'
@@ -22,6 +23,7 @@ import type { Preference } from '@/components/WiregasmModulePreferences'
 import WiregasmPreferencesModal from '@/components/WiregasmPreferencesModal'
 import type { ModuleNode } from '@/components/WiregasmPreferenceTree'
 import { useToolState } from '@/hooks/useToolState'
+import { type FollowCandidate, type FollowResult, followCandidates } from '@/lib/follow-stream'
 import { cn } from '@/lib/utils'
 import { useWiregasm } from '@/lib/wiregasm-client'
 
@@ -40,6 +42,8 @@ interface SelectedPacket {
     name: string
     data: string
   }>
+  /** Streams this frame can be followed in, as [proto, filter] pairs */
+  follow?: string[][]
 }
 
 interface LoadResult {
@@ -78,6 +82,9 @@ function PacketDissector() {
   const [fileName, setFileName] = useToolState('pd:fileName', '')
   const [preferencesOpen, setPreferencesOpen] = useState(false)
   const [dissectionNonce, setDissectionNonce] = useToolState('pd:nonce', 0)
+  const [following, setFollowing] = useState<FollowCandidate | null>(null)
+  const [followResult, setFollowResult] = useState<FollowResult | null>(null)
+  const [followError, setFollowError] = useState<string | null>(null)
 
   const { call } = wiregasm.client
 
@@ -251,6 +258,38 @@ function PacketDissector() {
     [processData],
   )
 
+  const candidates = useMemo(() => followCandidates(selectedPacket?.follow), [selectedPacket])
+
+  const followStream = useCallback(
+    (candidate: FollowCandidate) => {
+      setFollowing(candidate)
+      setFollowResult(null)
+      setFollowError(null)
+      call('follow', candidate.proto, candidate.filter).then(
+        (res) => setFollowResult(res as unknown as FollowResult),
+        (e: unknown) => setFollowError(e instanceof Error ? e.message : String(e)),
+      )
+    },
+    [call],
+  )
+
+  const showOnlyStream = useCallback(
+    (streamFilter: string) => {
+      setFilter(streamFilter)
+      setCurrentFilter(streamFilter)
+      setFollowing(null)
+    },
+    [setFilter, setCurrentFilter],
+  )
+
+  const selectFollowedFrame = useCallback(
+    (frame: number) => {
+      setSelectedFrame(frame)
+      setFollowing(null)
+    },
+    [setSelectedFrame],
+  )
+
   const loadModuleTree = useCallback(async () => (await call('listModules')) as unknown as ModuleNode[], [call])
   const loadPreferences = useCallback(
     async (name: string) => (await call('listPrefs', name)) as unknown as Preference[],
@@ -273,6 +312,15 @@ function PacketDissector() {
   return (
     <div className='flex h-tool flex-col gap-2'>
       <PacketSummaryModal open={summaryOpen} setOpen={setSummaryOpen} summary={summary} name={fileName} />
+      <FollowStreamModal
+        candidate={following}
+        result={followResult}
+        loading={following != null && followResult == null && followError == null}
+        error={followError}
+        onClose={() => setFollowing(null)}
+        onFilter={showOnlyStream}
+        onSelectFrame={selectFollowedFrame}
+      />
       <WiregasmPreferencesModal
         initialized={initialized}
         open={preferencesOpen}
@@ -298,6 +346,17 @@ function PacketDissector() {
             <Info /> Summary
           </Button>
         )}
+        {candidates.map((c) => (
+          <Button
+            key={`${c.proto} ${c.filter}`}
+            size='sm'
+            variant='ghost'
+            title={`Follow the ${c.proto} stream of the selected packet (${c.filter})`}
+            onClick={() => followStream(c)}
+          >
+            <ArrowLeftRight /> Follow {c.proto} stream
+          </Button>
+        ))}
         <div className='ml-auto flex items-center gap-3 text-xs text-muted-foreground'>
           {(!initialized || !finishedProcessing) && (
             <Spinner className='size-3.5' label={initialized ? 'Dissecting…' : status} />
