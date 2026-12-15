@@ -15,6 +15,7 @@ export interface FollowPayload {
 export interface FollowResult {
   shost: string
   sport: string
+  /** Mislabelled by sharkd (these are the client's bytes and cbytes the server's): count the payloads instead */
   sbytes: number
   chost: string
   cport: string
