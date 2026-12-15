@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+# Static build of apps/web for GitHub Pages. Pages can't send the COOP/COEP headers that
+# multi-threaded WebAssembly needs, so GITHUB_PAGES=true swaps in public/coi.js (see vite.config.ts).
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bunx turbo run build --filter=@good-tools/web
+        env:
+          GITHUB_PAGES: 'true'
+      # Runtime config: no analytics (public/config.js has the upstream site's tracking ID) and no
+      # online tools, since their API (services/api) can't run on Pages
+      - name: Write runtime config
+        run: |
+          cat > apps/web/dist/config.js <<'EOF'
+          window.__RUNTIME_CONFIG__ = {
+              ENABLE_TELEMETRY: false,
+              GA_TRACKING_ID: '',
+              DISABLE_ONLINE_TOOLS: true,
+              API_URL: '',
+          };
+          EOF
+      - run: rm -f apps/web/dist/_headers
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

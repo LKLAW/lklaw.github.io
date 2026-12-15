@@ -6,6 +6,7 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"],
+      "env": ["GITHUB_PAGES"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"]
     },
     "typecheck": {
