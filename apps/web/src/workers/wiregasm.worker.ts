@@ -79,7 +79,8 @@ const iograph = (input: Record<string, string>) => {
   return res.iograph.map((g) => g.items)
 }
 
-const frames = (filter: string, skip: number, limit: number) => plain(wg.frames(filter, skip, limit)) as unknown as FramesPage
+const frames = (filter: string, skip: number, limit: number) =>
+  plain(wg.frames(filter, skip, limit)) as unknown as FramesPage
 const tree = (number: number) => (plain(wg.frame(number)) as unknown as { tree: TreeNode[] }).tree
 const and = (filter: string, rest: string) => (filter.trim() ? `(${filter}) && ${rest}` : rest)
 
