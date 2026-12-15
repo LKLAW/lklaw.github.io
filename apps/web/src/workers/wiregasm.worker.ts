@@ -189,7 +189,7 @@ const methods = {
         const f = and(filter, `frame.protocols == ${quote(stack)}`)
         input[`graph${2 * j}`] = 'packets'
         input[`filter${2 * j}`] = f
-        input[`graph${2 * j + 1}`] = 'sum:frame.len'
+        input[`graph${2 * j + 1}`] = 'bytes'
         input[`filter${2 * j + 1}`] = f
       })
       const series = iograph(input)
