@@ -86,7 +86,6 @@ export default function ColumnsDialog({ open, onClose, config, onApply }: Props)
           as Column”.
         </p>
         {draft.custom.map((c, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: edited in place by position
           <div key={i} className='flex items-center gap-2'>
             <input
               aria-label='Column title'

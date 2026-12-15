@@ -297,7 +297,6 @@ export function ContextMenu({
     >
       {items.map((item, i) =>
         item === 'separator' ? (
-          // biome-ignore lint/suspicious/noArrayIndexKey: static menu
           <div key={i} role='separator' className='my-1 border-t' />
         ) : (
           <button

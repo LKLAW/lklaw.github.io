@@ -79,8 +79,8 @@ const iograph = (input: Record<string, string>) => {
   return res.iograph.map((g) => g.items)
 }
 
-const frames = (filter: string, skip: number, limit: number) => plain(wg.frames(filter, skip, limit)) as FramesPage
-const tree = (number: number) => (plain(wg.frame(number)) as { tree: TreeNode[] }).tree
+const frames = (filter: string, skip: number, limit: number) => plain(wg.frames(filter, skip, limit)) as unknown as FramesPage
+const tree = (number: number) => (plain(wg.frame(number)) as unknown as { tree: TreeNode[] }).tree
 const and = (filter: string, rest: string) => (filter.trim() ? `(${filter}) && ${rest}` : rest)
 
 function findNode(nodes: TreeNode[], test: (n: TreeNode) => boolean): TreeNode | undefined {
@@ -182,7 +182,9 @@ const methods = {
       })
       const series = iograph(input)
       const sum = (k: number) => (series[k] ?? []).reduce((a, b) => a + b, 0)
-      batch.forEach((stack, j) => totals.push({ stack, packets: sum(2 * j), bytes: sum(2 * j + 1) }))
+      batch.forEach((stack, j) => {
+        totals.push({ stack, packets: sum(2 * j), bytes: sum(2 * j + 1) })
+      })
     }
     return { stacks: totals, truncated }
   },

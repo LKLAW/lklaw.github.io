@@ -128,7 +128,6 @@ export default function IoGraphDialog({ ctx, open, onClose }: Props) {
           <thead className='bg-muted text-muted-foreground'>
             <tr>
               {['', 'Name', 'Display filter', 'Y axis', 'Y field', ''].map((h, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: static header
                 <th key={i} scope='col' className='px-2 py-1 text-left font-medium'>
                   {h}
                 </th>
@@ -139,7 +138,6 @@ export default function IoGraphDialog({ ctx, open, onClose }: Props) {
             {graphs.map((g, i) => {
               const unit = IO_UNITS.find((u) => u.value === g.unit)
               return (
-                // biome-ignore lint/suspicious/noArrayIndexKey: rows are edited in place by position
                 <tr key={i} className='border-t'>
                   <td className='px-2 py-1'>
                     <label className='inline-flex items-center gap-1.5'>
@@ -316,6 +314,7 @@ function IoChart({
         </div>
       )}
       <div ref={ref} className='relative min-h-0 flex-1'>
+        {/* biome-ignore lint/a11y/useKeyWithClickEvents: a pointer shortcut; the Table view and Go to packet cover the keyboard */}
         <svg
           width={size.width}
           height={size.height - (series.length > 1 ? 22 : 0)}
@@ -382,7 +381,6 @@ function IoChart({
               <line x1={x(hover)} x2={x(hover)} y1={pad.top} y2={pad.top + h} className='stroke-foreground/40' />
               {series.map((s, k) => (
                 <circle
-                  // biome-ignore lint/suspicious/noArrayIndexKey: one marker per series
                   key={k}
                   cx={x(hover)}
                   cy={y(s.items[hover] ?? 0)}
@@ -407,7 +405,6 @@ function IoChart({
               {formatTime(seconds(hover))}s – {formatTime(seconds(hover + 1))}s
             </div>
             {series.map((s, k) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: one line per series
               <div key={k} className='flex items-center gap-1.5'>
                 <span aria-hidden className='h-0.5 w-3 rounded-full' style={{ background: s.color }} />
                 <span className='text-muted-foreground'>{s.name}</span>
@@ -433,7 +430,6 @@ function IoTable({ series, intervalMs }: { series: Series[]; intervalMs: number 
               Interval start (s)
             </th>
             {series.map((s, k) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: one column per series
               <th key={k} scope='col' className='px-2 py-1 text-right font-medium'>
                 {s.name}
               </th>
@@ -442,11 +438,9 @@ function IoTable({ series, intervalMs }: { series: Series[]; intervalMs: number 
         </thead>
         <tbody>
           {Array.from({ length: rows }, (_, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: intervals are positional
             <tr key={i} className='hover:bg-accent'>
               <td className='px-2 text-right tabular-nums'>{formatTime((i * intervalMs) / 1000)}</td>
               {series.map((s, k) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: one cell per series
                 <td key={k} className='px-2 text-right tabular-nums'>
                   {(s.items[i] ?? 0).toLocaleString()}
                 </td>

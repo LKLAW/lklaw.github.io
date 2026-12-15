@@ -135,6 +135,7 @@ export default function DisplayFilterInput({
               key={c.field}
               id={`${listId}-${i}`}
               role='option'
+              tabIndex={-1}
               aria-selected={i === active}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => pick(c)}

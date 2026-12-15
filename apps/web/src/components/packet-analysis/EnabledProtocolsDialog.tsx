@@ -168,7 +168,9 @@ export default function EnabledProtocolsDialog({ ctx, open, onClose, onApply }: 
             variant='ghost'
             className='mr-auto'
             disabled={!visibleToggleable.length}
-            onClick={() => visibleToggleable.forEach((r) => set(r, true))}
+            onClick={() => {
+              for (const r of visibleToggleable) set(r, true)
+            }}
           >
             Enable shown
           </Button>
@@ -176,7 +178,9 @@ export default function EnabledProtocolsDialog({ ctx, open, onClose, onApply }: 
             size='sm'
             variant='ghost'
             disabled={!visibleToggleable.length}
-            onClick={() => visibleToggleable.forEach((r) => set(r, false))}
+            onClick={() => {
+              for (const r of visibleToggleable) set(r, false)
+            }}
           >
             Disable shown
           </Button>
