@@ -79,6 +79,17 @@ const iograph = (input: Record<string, string>) => {
   return res.iograph.map((g) => g.items)
 }
 
+/**
+ * Re-dissects the open capture in a fresh session. A plain session.load() would keep the
+ * session's cached display-filter results, so filters would still match the old dissection.
+ */
+const reopen = () => {
+  if (!wg.session || !capturePath) return null
+  wg.session.delete()
+  wg.session = new wg.lib.DissectSession(capturePath)
+  return plain(wg.session.load())
+}
+
 const frames = (filter: string, skip: number, limit: number) =>
   plain(wg.frames(filter, skip, limit)) as unknown as FramesPage
 const tree = (number: number) => (plain(wg.frame(number)) as unknown as { tree: TreeNode[] }).tree
@@ -171,8 +182,8 @@ const methods = {
       stacks.push(stack)
     }
     const totals: ProtocolStack[] = []
-    for (let i = 0; i < stacks.length; i += 5) {
-      const batch = stacks.slice(i, i + 5)
+    for (let i = 0; i < stacks.length; i += 4) {
+      const batch = stacks.slice(i, i + 4)
       const input: Record<string, string> = { interval: String(MAX_IO_INTERVAL_MS) }
       batch.forEach((stack, j) => {
         const f = and(filter, `frame.protocols == ${quote(stack)}`)
@@ -226,18 +237,12 @@ const methods = {
     const failed: string[] = []
     for (const [id, on] of protocols) if (!wg.setProtocolEnabled(id, on)) failed.push(String(id))
     for (const [name, on] of heuristics) if (!wg.setHeuristicEnabled(name, on)) failed.push(name)
-    return { failed, load: wg.session ? plain(wg.session.load()) : null }
+    return { failed, load: reopen() }
   },
   /** Sets the packet list columns (gui.column.format) and reopens the capture with them */
   setColumns: (format: string) => {
     wg.setPref('gui', 'column.format', format)
-    let load: unknown = null
-    if (wg.session && capturePath) {
-      wg.session.delete()
-      wg.session = new wg.lib.DissectSession(capturePath)
-      load = plain(wg.session.load())
-    }
-    return { columns: wg.columns(), load }
+    return { columns: wg.columns(), load: reopen() }
   },
   /** Writes a file (e.g. TLS keylog) into the wasm FS and returns its path. */
   uploadFile: (name: string, data: ArrayBuffer) => {

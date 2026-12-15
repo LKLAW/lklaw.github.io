@@ -198,7 +198,7 @@ export function StatTable<T>({
               </th>
             ))}
             {actions && (
-              <th scope='col' className='border-b px-2 py-1.5'>
+              <th scope='col' className='sticky right-0 border-b bg-muted px-2 py-1.5'>
                 <span className='sr-only'>Actions</span>
               </th>
             )}
@@ -208,7 +208,7 @@ export function StatTable<T>({
           {shown.map((row, i) => (
             <tr
               key={rowKey(row, i)}
-              className='h-6 hover:bg-accent'
+              className='group h-6 hover:bg-accent'
               onDoubleClick={onRowDoubleClick ? () => onRowDoubleClick(row) : undefined}
             >
               {columns.map((c) => (
@@ -216,7 +216,11 @@ export function StatTable<T>({
                   {c.render ? c.render(row) : c.value(row)}
                 </td>
               ))}
-              {actions && <td className='px-1 text-right'>{actions(row)}</td>}
+              {actions && (
+                <td className='sticky right-0 bg-card px-1 text-right shadow-[-6px_0_6px_-6px_rgb(0_0_0/0.25)] group-hover:bg-accent'>
+                  {actions(row)}
+                </td>
+              )}
             </tr>
           ))}
           {rows.length === 0 && (

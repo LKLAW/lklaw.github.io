@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { TabButton, TabGroup, TabPanel, TabPanels, Tabs } from '@/components/ui/tabs'
 import {
   CONVERSATION_PROTOCOLS,
@@ -82,7 +82,12 @@ export default function ConversationsDialog({ ctx, kind, onClose }: Props) {
     async () => (await ctx.call('conversations', kind ?? 'conv', useFilter ? ctx.filter : '')) as ConvTap[],
     [kind, useFilter, ctx.filter, ctx.nonce],
   )
-  const conv = kind === 'conv'
+  // Keep the last kind while the dialog animates closed, so its title doesn't flip.
+  const [shownKind, setShownKind] = useState(kind ?? 'conv')
+  useEffect(() => {
+    if (kind) setShownKind(kind)
+  }, [kind])
+  const conv = (kind ?? shownKind) === 'conv'
   const byProto = (proto: string) => data?.find((t) => t.proto === proto)
 
   return (
