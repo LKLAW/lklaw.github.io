@@ -16,7 +16,7 @@ Notes are saved in this browser only. Nothing is uploaded.
 
 ## Formatting
 
-GitHub-flavoured markdown: **bold**, _italic_, ~~strikethrough~~, \`code\`, [links](https://good.tools).
+GitHub-flavoured markdown: **bold**, _italic_, ~~strikethrough~~, \`code\`, [links](https://lklaw.github.io).
 
 - [x] Task lists
 - [ ] Your next note

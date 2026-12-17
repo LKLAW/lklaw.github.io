@@ -8,7 +8,7 @@ import { useLocation, useSearchParams } from 'react-router'
 import { API_CONFIG } from '@/config/api.config'
 import type { DNSResponse, InspectResponse, IPLocationResponse, MyIPResponse, WhoisResponse } from '@/types/api.types'
 
-export const EXAMPLE_DOMAINS = ['facebook.com', 'good.tools', 'ronin.ae', 'gmail.com', 'apple.com', 'microsoft.com']
+export const EXAMPLE_DOMAINS = ['facebook.com', 'lklaw.github.io', 'ronin.ae', 'gmail.com', 'apple.com', 'microsoft.com']
 
 /**
  * GET `${base}${path}?params` and parse JSON. Non-2xx responses throw with the

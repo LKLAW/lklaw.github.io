@@ -26,7 +26,7 @@ export function Header() {
       <Link to='/' className='flex items-center gap-1.5 rounded-md px-1 py-1 text-[13px] font-semibold tracking-tight'>
         <LogoMark className='size-5' />
         <span>
-          good<span className='text-muted-foreground'>.tools</span>
+          lk<span className='text-muted-foreground'>.tools</span>
         </span>
       </Link>
 

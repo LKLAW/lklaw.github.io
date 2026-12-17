@@ -71,9 +71,9 @@ describe('generate → read round trip', () => {
     upca: ['EAN13', '0036000291452'],
     code39: ['Code39', 'GOOD-TOOLS'],
     itf14: ['ITF', '15400141288763'],
-    datamatrix: ['DataMatrix', 'https://good.tools'],
-    pdf417: ['PDF417', 'https://good.tools'],
-    azteccode: ['Aztec', 'https://good.tools'],
+    datamatrix: ['DataMatrix', 'https://lklaw.github.io'],
+    pdf417: ['PDF417', 'https://lklaw.github.io'],
+    azteccode: ['Aztec', 'https://lklaw.github.io'],
   }
 
   for (const [id, label, example] of SYMBOLOGIES.filter(([id]) => id !== 'qrcode')) {

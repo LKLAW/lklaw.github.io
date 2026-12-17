@@ -12,7 +12,7 @@ import { type CheckStatus, gradeHeaders } from '@/lib/security-headers'
 import type { InspectCert, InspectHop, InspectTLS } from '@/types/api.types'
 
 const EXAMPLES = [
-  'good.tools',
+  'lklaw.github.io',
   'github.com',
   'http://example.com',
   'cloudflare.com',

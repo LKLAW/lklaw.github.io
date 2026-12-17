@@ -91,7 +91,7 @@ title: Release notes
 
 # Overview
 
-**good.tools** converts documents *in your browser* with [pandoc](https://pandoc.org).
+**lk.tools** converts documents *in your browser* with [pandoc](https://pandoc.org).
 
 ## Changes
 

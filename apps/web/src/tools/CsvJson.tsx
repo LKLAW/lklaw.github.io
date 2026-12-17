@@ -48,8 +48,8 @@ const EXAMPLE = `id,name,email,active,score,zip
 3,Grace Hopper,grace@example.com,true,91.25,10001
 `
 const PLACEHOLDER: Record<Mode, string> = {
-  csv: 'Paste CSV or TSV, or open a .csv / .xlsx file…\n\nname,stars\ngood.tools,42',
-  json: 'Paste JSON: an array of objects or arrays…\n\n[{ "name": "good.tools", "repo": { "stars": 42 } }]',
+  csv: 'Paste CSV or TSV, or open a .csv / .xlsx file…\n\nname,stars\nlk.tools,42',
+  json: 'Paste JSON: an array of objects or arrays…\n\n[{ "name": "lk.tools", "repo": { "stars": 42 } }]',
 }
 
 const sheetToCsv = (data: unknown[][]) => tableToCsv(tableFromRows(data, false), ',', false)

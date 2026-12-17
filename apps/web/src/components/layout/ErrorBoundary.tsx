@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<Props, { error: Error | null }> {
             <RotateCcw /> Try again
           </Button>
           <Button size='sm' variant='ghost' asChild>
-            <a href={`${GITHUB_URL}/issues/new`} target='_blank' rel='noreferrer'>
+            <a href={GITHUB_URL} target='_blank' rel='noreferrer'>
               Report a bug
             </a>
           </Button>

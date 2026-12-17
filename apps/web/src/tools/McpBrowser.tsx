@@ -206,7 +206,7 @@ function Welcome({ onPick }: { onPick: (url: string) => void }) {
             Model Context Protocol
           </a>{' '}
           server's tools, resources and prompts, call them with generated forms, and inspect every JSON-RPC message.
-          Your browser connects directly to the server; nothing goes through good.tools. The server must allow
+          Your browser connects directly to the server; nothing goes through lk.tools. The server must allow
           cross-origin requests (CORS).
         </p>
       </div>

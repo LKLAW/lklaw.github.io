@@ -18,10 +18,10 @@ const FORMATS: [DataFormat, string][] = [
 const name = (f: DataFormat) => FORMATS.find(([v]) => v === f)?.[1]
 
 const PLACEHOLDER: Record<DataFormat, string> = {
-  json: '{\n  "name": "good.tools",\n  "tags": ["local", "free"]\n}',
-  yaml: 'name: good.tools\ntags:\n  - local\n  - free',
-  toml: 'name = "good.tools"\ntags = ["local", "free"]',
-  csv: 'name,stars\ngood.tools,42',
+  json: '{\n  "name": "lk.tools",\n  "tags": ["local", "free"]\n}',
+  yaml: 'name: lk.tools\ntags:\n  - local\n  - free',
+  toml: 'name = "lk.tools"\ntags = ["local", "free"]',
+  csv: 'name,stars\nlk.tools,42',
 }
 
 export default function DataConverter() {

@@ -26,7 +26,7 @@ function metaTags(m: PageMeta) {
     `<meta name="description" content="${esc(m.description)}" />`,
     `<link rel="canonical" href="${m.url}" />`,
     '<meta property="og:type" content="website" />',
-    '<meta property="og:site_name" content="good.tools" />',
+    '<meta property="og:site_name" content="lk.tools" />',
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,
     `<meta property="og:url" content="${m.url}" />`,
@@ -73,7 +73,7 @@ function card(title: string, description: string, footer: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#0a0a0a"/>
 <rect x="40" y="40" width="1120" height="550" fill="none" stroke="#262626" stroke-width="2"/>
-<text x="80" y="128" font-size="34" font-weight="bold" fill="#fafafa">good.tools</text>
+<text x="80" y="128" font-size="34" font-weight="bold" fill="#fafafa">lk.tools</text>
 ${text(titleLines, 250, lh, `font-size="${size}" font-weight="bold" fill="#fafafa"`)}
 ${text(descLines, descTop, 50, 'font-size="36" fill="#a3a3a3"')}
 <line x1="80" y1="500" x2="1120" y2="500" stroke="#262626" stroke-width="2"/>
@@ -106,7 +106,7 @@ for (const tool of tools) {
 // Served with a 404 status for unknown paths; the app then shows its not-found page
 writeFileSync(
   path.join(dist, '404.html'),
-  page('<title>Page not found · good.tools</title>\n    <meta name="robots" content="noindex" />', ''),
+  page('<title>Page not found · lk.tools</title>\n    <meta name="robots" content="noindex" />', ''),
 )
 
 console.log(`prerender: ${tools.length} tool pages, ${tools.length + 1} share images, 404.html`)

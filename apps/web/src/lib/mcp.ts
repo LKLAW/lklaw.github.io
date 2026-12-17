@@ -81,7 +81,7 @@ async function connectWith(kind: 'http' | 'sse', opts: ConnectOptions): Promise<
   const transport = new RecordingTransport(inner, (direction, message) =>
     opts.onTraffic({ id: ++trafficId, direction, time: performance.now(), message }),
   )
-  const client = new Client({ name: 'good.tools MCP Browser', version: __APP_VERSION__ }, { capabilities: {} })
+  const client = new Client({ name: 'lk.tools MCP Browser', version: __APP_VERSION__ }, { capabilities: {} })
   client.onclose = opts.onClose
   await client.connect(transport)
   return {

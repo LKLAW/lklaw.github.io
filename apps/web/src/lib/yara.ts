@@ -137,7 +137,7 @@ rule Suspicious_PowerShell_Download : powershell downloader
 {
     meta:
         description = "PowerShell that downloads and runs a remote payload"
-        author = "good.tools example"
+        author = "lk.tools example"
         severity = 7
         reference = "https://virustotal.github.io/yara-x/"
 

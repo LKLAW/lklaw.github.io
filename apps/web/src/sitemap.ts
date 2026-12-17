@@ -2,7 +2,7 @@
 import { writeFileSync } from 'node:fs'
 import { tools } from '@/config/tools.config'
 
-const hostname = process.env.SITEMAP_HOSTNAME || 'https://good.tools'
+const hostname = process.env.SITEMAP_HOSTNAME || 'https://lklaw.github.io'
 const urls = [
   `  <url><loc>${hostname}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>`,
   ...tools.map(

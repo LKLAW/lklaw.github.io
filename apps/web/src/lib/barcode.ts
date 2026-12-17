@@ -13,16 +13,16 @@ export type Symbology =
 
 /** [id, label, example input] */
 export const SYMBOLOGIES: [Symbology, string, string][] = [
-  ['qrcode', 'QR Code', 'https://good.tools'],
+  ['qrcode', 'QR Code', 'https://lklaw.github.io'],
   ['code128', 'Code 128', 'GOOD-TOOLS-128'],
   ['ean13', 'EAN-13', '590123412345'],
   ['ean8', 'EAN-8', '9638507'],
   ['upca', 'UPC-A', '03600029145'],
   ['code39', 'Code 39', 'GOOD-TOOLS'],
   ['itf14', 'ITF-14', '1540014128876'],
-  ['datamatrix', 'DataMatrix', 'https://good.tools'],
-  ['pdf417', 'PDF417', 'https://good.tools'],
-  ['azteccode', 'Aztec', 'https://good.tools'],
+  ['datamatrix', 'DataMatrix', 'https://lklaw.github.io'],
+  ['pdf417', 'PDF417', 'https://lklaw.github.io'],
+  ['azteccode', 'Aztec', 'https://lklaw.github.io'],
 ]
 
 export const isLinear = (s: Symbology) => ['code128', 'ean13', 'ean8', 'upca', 'code39', 'itf14'].includes(s)
